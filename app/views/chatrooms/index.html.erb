@@ -1,0 +1,11 @@
+<h1>Chatrooms</h1>
+<%= form_with url: chatrooms_path, method: :post do %>
+  <%= text_field_tag :name, nil, placeholder: "New chatroom name" %>
+  <%= submit_tag "Create" %>
+<% end %>
+
+<ul>
+  <% @chatrooms.each do |chat| %>
+    <li><%= link_to chat.name, chat %></li>
+  <% end %>
+</ul>

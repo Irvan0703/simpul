@@ -1,0 +1,10 @@
+<h1><%= @chatroom.name %></h1>
+<div id="messages" data-chatroom-id="<%= @chatroom.id %>">
+  <%= render @messages %>
+</div>
+
+<%= form_with url: messages_path(chatroom_id: @chatroom.id), method: :post, data: { turbo: false } do %>
+  <%= text_field_tag :content, nil, placeholder: "Type message..." %>
+  <%= submit_tag "Send" %>
+<% end %>
+
